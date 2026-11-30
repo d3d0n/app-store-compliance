@@ -197,6 +197,15 @@ codex plugin marketplace add mjmirza/app-store-compliance
 codex plugin add app-store-compliance@app-store-compliance-marketplace
 ```
 
+omp (oh-my-pi) reads the same marketplace and gets both skills and the guard. [`package.json`](package.json) declares [`agent-os/omp/app-store-compliance-guard.mjs`](agent-os/omp/app-store-compliance-guard.mjs), an omp extension that runs the guard before every `bash` tool call and blocks a submit while a critical risk stands. An everyday command pays about 40 ms for that check. Add `--scope project` to the install to keep it to one repository.
+
+```bash
+omp plugin marketplace add mjmirza/app-store-compliance
+omp plugin install app-store-compliance@app-store-compliance-marketplace
+```
+
+Start a new omp session after the install so it loads the extension. In omp the audit skill is `/skill:app-store-audit`. To drop the plugin, run `omp plugin uninstall app-store-compliance@app-store-compliance-marketplace`.
+
 In Claude Code the plugin's audit command is `/app-store-compliance:app-store-audit`. The short `/app-store-audit` comes from `scripts/install.sh`. Use one install, not both, or the guard runs twice on every shell command and two `app-store-compliance` skills load. To drop the plugin, run `/plugin uninstall app-store-compliance@app-store-compliance-marketplace`. To drop the classic install, run `bash scripts/install.sh uninstall`. The classic `scripts/install.sh` path above still works and is unchanged.
 
 ## It works. Approved on the first try

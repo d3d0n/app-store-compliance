@@ -1,0 +1,8 @@
+{
+  "name": "app-store-compliance",
+  "private": true,
+  "description": "omp (oh-my-pi) entry for the app-store-compliance marketplace plugin. Nothing here is published to npm.",
+  "omp": {
+    "extensions": ["./agent-os/omp/app-store-compliance-guard.mjs"]
+  }
+}
